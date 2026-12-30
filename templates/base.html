@@ -66,6 +66,15 @@
     {% include "includes/_footer.html" %}
     {% include "includes/_cookie_banner.html" %}
 
+    <!-- Cursor animado de libro -->
+    <div id="book-cursor" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 9C14.5 6.8 9.5 6.5 5 7.8V26.8C9.5 25.5 14.5 25.8 18 28C21.5 25.8 26.5 25.5 31 26.8V7.8C26.5 6.5 21.5 6.8 18 9Z" fill="#FFFDF9" stroke="#C26D2D" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M18 9V28" stroke="#9E531F" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M9 13H14M9 17H14M22 13H27M22 17H27" stroke="#D99B66" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </div>
+
     <script src="{% static 'js/share.js' %}"></script>
 </body>
 </html>

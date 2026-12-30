@@ -73,6 +73,47 @@ document.addEventListener("DOMContentLoaded", () => {
                 card.style.transform = "";
             });
         });
+
+        // Cursor animado en forma de libro abierto
+        const bookCursor = document.getElementById("book-cursor");
+        if (bookCursor) {
+            let mouseX = -100, mouseY = -100;
+            let curX = -100, curY = -100;
+            let prevX = -100;
+            let rafId = null;
+
+            const renderCursor = () => {
+                curX += (mouseX - curX) * 0.22;
+                curY += (mouseY - curY) * 0.22;
+                const tilt = Math.max(-14, Math.min(14, (mouseX - prevX) * 0.8));
+                prevX = mouseX;
+                bookCursor.style.transform = `translate3d(${curX + 12}px, ${curY + 12}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+                if (Math.abs(mouseX - curX) > 0.2 || Math.abs(mouseY - curY) > 0.2) {
+                    rafId = requestAnimationFrame(renderCursor);
+                } else {
+                    rafId = null;
+                }
+            };
+
+            document.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                bookCursor.classList.add("is-active");
+                if (!rafId) rafId = requestAnimationFrame(renderCursor);
+            });
+
+            document.addEventListener("mouseleave", () => {
+                bookCursor.classList.remove("is-active");
+            });
+
+            document.addEventListener("mousedown", () => bookCursor.classList.add("is-clicking"));
+            document.addEventListener("mouseup", () => bookCursor.classList.remove("is-clicking"));
+
+            document.querySelectorAll("a, button, .card-3d, input, textarea, select").forEach((el) => {
+                el.addEventListener("mouseenter", () => bookCursor.classList.add("is-hovering"));
+                el.addEventListener("mouseleave", () => bookCursor.classList.remove("is-hovering"));
+            });
+        }
     }
 
     document.querySelectorAll("[data-newsletter-form]").forEach((form) => {
