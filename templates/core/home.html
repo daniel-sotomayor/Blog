@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero con frase destacada -->
+<section class="relative overflow-hidden bg-gradient-to-b from-brand-50 to-[#FAF9F6] border-b border-stone-200/70">
+    <!-- Orbes decorativos 2D flotantes -->
+    <div class="hero-orb pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-brand-100/70 blur-3xl"></div>
+    <div class="hero-orb-delayed pointer-events-none absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-amber-100/60 blur-3xl"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center fade-in-hero">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-brand-100 text-brand-700">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+            Reflexión destacada
+        </span>
+
+        {% if featured_quotes %}
+            {% with quote=featured_quotes.0 %}
+            <blockquote class="mt-6 font-serif text-3xl sm:text-5xl font-semibold text-slate-900 leading-tight">
+                “{{ quote.text }}”
+            </blockquote>
+            <p class="mt-4 text-base sm:text-lg text-slate-600 font-medium">— {{ quote.author_name }}</p>
+            <div class="mt-6 flex justify-center">
+                {% include "includes/_share_buttons.html" with share_title=quote.text %}
+            </div>
+            {% endwith %}
+        {% else %}
+            <h1 class="mt-6 font-serif text-3xl sm:text-5xl font-semibold text-slate-900 leading-tight">
+                {{ site_settings.site_name }}
+            </h1>
+            <p class="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">{{ site_settings.tagline }}</p>
+        {% endif %}
+
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="{% url 'blog:post_list' %}" class="btn-pop px-6 py-3 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-brand-600 transition">
+                Explorar reflexiones
+            </a>
+            <a href="{% url 'blog:quote_list' %}" class="btn-pop px-6 py-3 rounded-full bg-white border border-stone-300 text-slate-700 text-sm font-medium hover:bg-stone-50 transition">
+                Ver más frases
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Últimos artículos -->
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Últimas reflexiones e ideas</h2>
+            <p class="mt-1 text-sm text-slate-600">Lecturas breves y prácticas para inspirar tu día.</p>
+        </div>
+        <a href="{% url 'blog:post_list' %}" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
+            Ver todos los artículos &rarr;
+        </a>
+    </div>
+
+    {% if latest_posts %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {% for post in latest_posts %}
+        <article class="card-3d reveal-on-scroll bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+            {% if post.cover_image %}
+            <a href="{{ post.get_absolute_url }}" class="block aspect-[16/10] overflow-hidden bg-stone-100">
+                <img src="{{ post.cover_image.url }}" alt="{{ post.cover_alt|default:post.title }}"
+                     class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </a>
+            {% endif %}
+            <div class="p-6 flex flex-col flex-grow">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                    <a href="{{ post.category.get_absolute_url }}" class="font-semibold text-brand-600 uppercase tracking-wide">
+                        {{ post.category.name }}
+                    </a>
+                    <span>{{ post.reading_time }} min de lectura</span>
+                </div>
+                <h3 class="mt-2.5 font-serif text-xl font-bold text-slate-900 leading-snug">
+                    <a href="{{ post.get_absolute_url }}" class="hover:text-brand-600 transition">{{ post.title }}</a>
+                </h3>
+                <p class="mt-2 text-sm text-slate-600 line-clamp-3 flex-grow">{{ post.excerpt }}</p>
+                <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>{{ post.published_at|date:"d M Y" }}</span>
+                    <a href="{{ post.get_absolute_url }}" class="font-semibold text-slate-800 hover:text-brand-600">Leer más &rarr;</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="bg-white rounded-2xl border border-stone-200 p-10 text-center text-slate-500">
+        Aún no hay artículos publicados. Ingresa al <a href="/admin/" class="text-brand-600 underline">panel de administración</a> para crear tu primera reflexión.
+    </div>
+    {% endif %}
+</section>
+
+<!-- Más frases destacadas -->
+{% if featured_quotes|length > 1 %}
+<section class="bg-white border-y border-stone-200 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-serif text-2xl font-bold text-slate-900 text-center mb-8">Mensajes para llevar contigo</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for q in featured_quotes|slice:"1:5" %}
+            <div class="card-3d reveal-on-scroll p-6 rounded-2xl bg-[#FAF9F6] border border-stone-200 flex flex-col justify-between">
+                <p class="font-serif text-lg text-slate-800 italic">“{{ q.text }}”</p>
+                <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-500">— {{ q.author_name }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

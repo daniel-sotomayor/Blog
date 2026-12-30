@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Política de Cookies — {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-6 text-slate-700 leading-relaxed">
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Política de Cookies</h1>
+    <p class="text-sm text-slate-500">Última actualización: {% now "F Y" %}</p>
+
+    <p>Una cookie es un pequeño archivo de texto que se almacena en tu navegador cuando visitas un sitio web para recordar preferencias o garantizar el funcionamiento técnico.</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">Tipos de cookies que utilizamos</h2>
+    <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Cookies técnicas y esenciales:</strong> Necesarias para la seguridad del sitio (protección CSRF en formularios), el inicio de sesión del panel editorial y recordar tu elección en el banner de cookies.</li>
+        <li><strong>Sin rastreo invasivo:</strong> No utilizamos cookies publicitarias de terceros ni vendemos perfiles de navegación.</li>
+    </ul>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">Cómo gestionar o desactivar cookies</h2>
+    <p>Puedes configurar tu navegador (Chrome, Firefox, Safari, Edge) para bloquear o eliminar las cookies en cualquier momento. Ten en cuenta que desactivar las cookies esenciales puede impedir el envío correcto de formularios.</p>
+</section>
+{% endblock %}

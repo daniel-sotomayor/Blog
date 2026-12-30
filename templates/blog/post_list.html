@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Reflexiones y Artículos — {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="max-w-2xl">
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
+            {% if active_category %}{{ active_category.name }}
+            {% elif active_tag %}Etiqueta: #{{ active_tag.name }}
+            {% else %}Reflexiones e Ideas{% endif %}
+        </h1>
+        <p class="mt-2 text-slate-600">Explora artículos diseñados para inspirar acción, calma y propósito.</p>
+    </div>
+
+    <!-- Buscador y filtro de categorías -->
+    <div class="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+            <a href="{% url 'blog:post_list' %}"
+               class="px-3.5 py-1.5 rounded-full text-xs font-medium border {% if not active_category %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-stone-300 hover:bg-stone-50{% endif %}">
+                Todas
+            </a>
+            {% for cat in categories %}
+            <a href="{{ cat.get_absolute_url }}"
+               class="px-3.5 py-1.5 rounded-full text-xs font-medium border {% if active_category.pk == cat.pk %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-stone-300 hover:bg-stone-50{% endif %}">
+                {{ cat.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <form method="get" action="{% url 'blog:post_list' %}" class="flex gap-2 w-full md:w-72">
+            <input type="search" name="q" value="{{ search_query }}" placeholder="Buscar reflexión..."
+                   class="w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <button type="submit" class="px-4 py-2 text-sm font-medium rounded-lg bg-brand-600 text-white hover:bg-brand-700">
+                Buscar
+            </button>
+        </form>
+    </div>
+
+    <!-- Grid de artículos -->
+    {% if posts %}
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        {% for post in posts %}
+        <article class="card-3d reveal-on-scroll bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
+            {% if post.cover_image %}
+            <a href="{{ post.get_absolute_url }}" class="block aspect-[16/10] overflow-hidden bg-stone-100">
+                <img src="{{ post.cover_image.url }}" alt="{{ post.cover_alt|default:post.title }}"
+                     class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </a>
+            {% endif %}
+            <div class="p-6 flex flex-col flex-grow">
+                <div class="flex items-center justify-between text-xs text-slate-500">
+                    <a href="{{ post.category.get_absolute_url }}" class="font-semibold text-brand-600 uppercase tracking-wide">
+                        {{ post.category.name }}
+                    </a>
+                    <span>{{ post.reading_time }} min</span>
+                </div>
+                <h2 class="mt-2 font-serif text-xl font-bold text-slate-900">
+                    <a href="{{ post.get_absolute_url }}" class="hover:text-brand-600 transition">{{ post.title }}</a>
+                </h2>
+                <p class="mt-2 text-sm text-slate-600 line-clamp-3 flex-grow">{{ post.excerpt }}</p>
+                <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>{{ post.published_at|date:"d M Y" }}</span>
+                    <a href="{{ post.get_absolute_url }}" class="font-semibold text-slate-800 hover:text-brand-600">Leer &rarr;</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% include "includes/_pagination.html" %}
+    {% else %}
+    <div class="mt-10 bg-white rounded-2xl border border-stone-200 p-10 text-center text-slate-500">
+        No se encontraron reflexiones con esos criterios.
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

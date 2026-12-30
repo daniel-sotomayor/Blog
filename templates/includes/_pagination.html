@@ -1,0 +1,21 @@
+{% if is_paginated %}
+<nav class="mt-12 flex justify-center items-center gap-2" aria-label="Paginación">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+       class="px-4 py-2 text-sm rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
+        Anterior
+    </a>
+    {% endif %}
+
+    <span class="px-4 py-2 text-sm text-slate-600">
+        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}"
+       class="px-4 py-2 text-sm rounded-lg border border-stone-300 bg-white hover:bg-stone-50 transition">
+        Siguiente
+    </a>
+    {% endif %}
+</nav>
+{% endif %}

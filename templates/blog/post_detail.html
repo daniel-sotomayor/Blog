@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.meta_title|default:post.title }} — {{ site_settings.site_name }}{% endblock %}
+{% block meta_description %}{{ post.meta_description|default:post.excerpt }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.meta_title|default:post.title }}{% endblock %}
+{% block og_description %}{{ post.meta_description|default:post.excerpt }}{% endblock %}
+{% block og_image %}
+{% if post.cover_image %}
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ post.cover_image.url }}">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if is_preview %}
+<div class="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-sm text-amber-900">
+    <strong>Modo Vista Previa:</strong> Así se verá este artículo antes de publicarse
+    (Estado actual: <span class="uppercase font-semibold">{{ post.get_status_display }}</span>).
+    <a href="/admin/blog/post/{{ post.pk }}/change/" class="ml-2 underline font-semibold hover:text-amber-700">Volver a editar</a>
+</div>
+{% endif %}
+<article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-brand-600">
+        <a href="{{ post.category.get_absolute_url }}" class="hover:underline">{{ post.category.name }}</a>
+        <span class="text-slate-300">&bull;</span>
+        <span class="text-slate-500">{{ post.reading_time }} min de lectura</span>
+    </div>
+
+    <h1 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">
+        {{ post.title }}
+    </h1>
+
+    <p class="mt-4 text-lg text-slate-600 leading-relaxed">{{ post.excerpt }}</p>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-stone-200 text-sm text-slate-500">
+        <div>
+            Por <span class="font-medium text-slate-800">{{ post.author.get_full_name|default:post.author.username }}</span>
+            &middot; {{ post.published_at|date:"d \d\e F, Y" }}
+        </div>
+    </div>
+
+    {% if post.cover_image %}
+    <figure class="my-8">
+        <img src="{{ post.cover_image.url }}" alt="{{ post.cover_alt|default:post.title }}"
+             class="w-full rounded-2xl object-cover max-h-[480px] border border-stone-200">
+    </figure>
+    {% endif %}
+
+    <div class="mt-8 text-slate-800 text-base sm:text-lg leading-[1.8] space-y-5">
+        {{ post.content|safe }}
+    </div>
+
+    {% if post.tags.all %}
+    <div class="mt-10 flex flex-wrap gap-2">
+        {% for tag in post.tags.all %}
+        <a href="{{ tag.get_absolute_url }}" class="px-3 py-1 rounded-full text-xs bg-stone-100 text-slate-700 hover:bg-stone-200">
+            #{{ tag.name }}
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="mt-10 p-6 rounded-2xl bg-white border border-stone-200">
+        <p class="text-sm font-medium text-slate-800 mb-3">¿Te inspiró esta lectura? Compártela:</p>
+        {% include "includes/_share_buttons.html" with share_title=post.title %}
+    </div>
+</article>
+
+{% if related_posts %}
+<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 border-t border-stone-200">
+    <h2 class="font-serif text-2xl font-bold text-slate-900 mb-6">Sigue leyendo</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for rel in related_posts %}
+        <a href="{{ rel.get_absolute_url }}" class="p-5 bg-white rounded-2xl border border-stone-200 hover:shadow-md transition block">
+            <span class="text-xs font-semibold text-brand-600 uppercase">{{ rel.category.name }}</span>
+            <h3 class="mt-2 font-serif text-lg font-bold text-slate-900">{{ rel.title }}</h3>
+            <p class="mt-2 text-sm text-slate-600 line-clamp-2">{{ rel.excerpt }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

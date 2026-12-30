@@ -1,0 +1,99 @@
+/* Animaciones 2D y efectos 3D sutiles para mejorar la experiencia visual */
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -14px, 0) scale(1.04);
+    }
+}
+
+@keyframes fadeInUpSoft {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-orb {
+    animation: floatSlow 9s ease-in-out infinite;
+    will-change: transform;
+}
+
+.hero-orb-delayed {
+    animation: floatSlow 12s ease-in-out 2s infinite;
+    will-change: transform;
+}
+
+.fade-in-hero {
+    animation: fadeInUpSoft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Aparición suave al hacer scroll (2D) */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Tarjeta con profundidad y perspectiva 3D */
+.card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.card-3d:hover {
+    box-shadow: 0 20px 35px -12px rgba(74, 37, 17, 0.12),
+                0 8px 16px -8px rgba(15, 23, 42, 0.08);
+}
+
+.card-3d-inner {
+    transform: translateZ(14px);
+}
+
+/* Micro-interacción 2D en botones y pills */
+.btn-pop {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.btn-pop:hover {
+    transform: translateY(-2px);
+}
+
+.btn-pop:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Respetar preferencia del usuario por movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    .hero-orb,
+    .hero-orb-delayed,
+    .fade-in-hero {
+        animation: none;
+    }
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .card-3d,
+    .btn-pop {
+        transition: none;
+        transform: none !important;
+    }
+}

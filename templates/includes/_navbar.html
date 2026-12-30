@@ -1,0 +1,53 @@
+<header class="bg-white/90 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center justify-between h-16">
+            <a href="{% url 'core:home' %}" class="inline-flex items-center gap-2 font-serif text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                <svg class="w-6 h-6 text-brand-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>{{ site_settings.site_name }}</span>
+            </a>
+
+            <!-- Navegación escritorio -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="{% url 'core:home' %}" class="inline-flex items-center gap-1.5 hover:text-brand-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                    Inicio
+                </a>
+                <a href="{% url 'blog:post_list' %}" class="inline-flex items-center gap-1.5 hover:text-brand-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
+                    Reflexiones
+                </a>
+                <a href="{% url 'blog:quote_list' %}" class="inline-flex items-center gap-1.5 hover:text-brand-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                    Frases
+                </a>
+                <a href="{% url 'core:about' %}" class="inline-flex items-center gap-1.5 hover:text-brand-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Acerca de
+                </a>
+                <a href="{% url 'engagement:contact' %}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-600 text-white hover:bg-brand-700 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    Contacto
+                </a>
+            </nav>
+
+            <!-- Botón menú móvil -->
+            <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
+                class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-stone-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2 border-t border-stone-100 pt-3">
+            <a href="{% url 'core:home' %}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-stone-100">Inicio</a>
+            <a href="{% url 'blog:post_list' %}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-stone-100">Reflexiones</a>
+            <a href="{% url 'blog:quote_list' %}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-stone-100">Frases</a>
+            <a href="{% url 'core:about' %}" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-stone-100">Acerca de</a>
+            <a href="{% url 'engagement:contact' %}" class="block px-3 py-2 rounded-lg bg-brand-600 text-white text-center font-medium">Contacto</a>
+        </div>
+    </div>
+</header>

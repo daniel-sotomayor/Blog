@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Aviso Legal y Términos de Uso — {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-6 text-slate-700 leading-relaxed">
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Aviso Legal y Términos de Uso</h1>
+    <p class="text-sm text-slate-500">Última actualización: {% now "F Y" %}</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">1. Propósito informativo y exención de responsabilidad</h2>
+    <p>Los artículos, reflexiones, ideas y frases publicados en <strong>{{ site_settings.site_name }}</strong> tienen un carácter exclusivamente informativo, educativo y motivacional.</p>
+    <p><strong>No sustituyen</strong> en ningún caso el asesoramiento médico, psicológico, psiquiátrico, legal o financiero de un profesional cualificado. El lector es el único responsable de las decisiones que tome a partir del contenido publicado.</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">2. Propiedad intelectual</h2>
+    <p>Todos los textos originales, diseños e imágenes propios están protegidos por derechos de autor. Puedes compartir los enlaces y citar breves fragmentos siempre que se atribuya la autoría y se enlace al artículo original.</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">3. Enlaces externos</h2>
+    <p>Este sitio puede incluir enlaces a redes sociales o páginas de terceros. No nos hacemos responsables del contenido ni de las políticas de privacidad de sitios externos.</p>
+</section>
+{% endblock %}

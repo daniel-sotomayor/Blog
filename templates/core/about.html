@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Acerca de — {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-14">
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Sobre este espacio</h1>
+    <p class="mt-3 text-lg text-slate-600">{{ site_settings.tagline }}</p>
+
+    {% if site_settings.hero_image %}
+    <img src="{{ site_settings.hero_image.url }}" alt="{{ site_settings.site_name }}"
+         class="mt-8 w-full rounded-2xl object-cover max-h-96 border border-stone-200">
+    {% endif %}
+
+    <div class="mt-8 prose prose-slate max-w-none leading-relaxed text-slate-700 space-y-4">
+        {% if site_settings.about_text %}
+            {{ site_settings.about_text|safe }}
+        {% else %}
+            <p>Este espacio nació con el propósito de compartir reflexiones, ideas prácticas y mensajes de motivación que acompañen tu crecimiento personal y profesional.</p>
+            <p>Puedes editar este texto directamente desde el panel de administración en <strong>Configuración del sitio</strong>.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

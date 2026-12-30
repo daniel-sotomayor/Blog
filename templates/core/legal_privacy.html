@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Política de Privacidad — {{ site_settings.site_name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-6 text-slate-700 leading-relaxed">
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Política de Privacidad</h1>
+    <p class="text-sm text-slate-500">Última actualización: {% now "F Y" %}</p>
+
+    <p>En <strong>{{ site_settings.site_name }}</strong> respetamos tu privacidad y protegemos los datos personales que nos proporcionas de forma voluntaria.</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">1. Datos que recopilamos y finalidad</h2>
+    <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Formulario de contacto:</strong> Nombre, correo electrónico, asunto y mensaje, utilizados exclusivamente para responder a tu consulta.</li>
+        <li><strong>Boletín informativo (Newsletter):</strong> Correo electrónico (y nombre opcional) para enviarte reflexiones, artículos y mensajes motivacionales.</li>
+    </ul>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">2. Base legal y conservación</h2>
+    <p>El tratamiento de tus datos se basa en tu consentimiento expreso al marcar la casilla de aceptación o suscribirte al boletín. Conservaremos tus datos únicamente mientras exista interés mutuo o hasta que solicites tu baja.</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">3. Cesión a terceros</h2>
+    <p>No vendemos, alquilamos ni cedemos tus datos personales a terceros, salvo obligación legal o proveedores técnicos estrictamente necesarios para el envío de correos electrónicos.</p>
+
+    <h2 class="font-serif text-xl font-bold text-slate-900 pt-2">4. Tus derechos</h2>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación u oposición escribiendo a {% if site_settings.contact_email %}<strong>{{ site_settings.contact_email }}</strong>{% else %}nuestro formulario de contacto{% endif %}. Además, cada correo del boletín incluye un enlace para darte de baja en un solo clic.</p>
+</section>
+{% endblock %}
